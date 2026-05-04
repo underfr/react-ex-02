@@ -109,3 +109,20 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 50vw;
+  height: 75vh;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  border: antiquewhite 1px solid;
+}
+.card h2 {
+  color: red;
+}
+.card img {
+  border-radius: 50%;
+}
