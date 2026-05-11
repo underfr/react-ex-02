@@ -29,6 +29,15 @@ const USERS = [
 ]
 
 function App() {
+
+  function handleMouseOver(event, className){
+    event.target.classList.add(className)
+  }
+
+  function handleMouseLeave(event,className){
+    event.target.classList.remove(className)
+  }
+
   return(
     <>
       {USERS.length>0 ? <h1>Listes des utilisateurs: </h1> : <h1>Aucun utilisateur inscrit</h1>}
@@ -49,6 +58,8 @@ function App() {
                       ? "lightpink"
                       : "lemonchiffon"
                     }}
+          onMouseOver={event => handleMouseOver(event, "border")}
+          onMouseLeave={event => handleMouseLeave(event, "border")}
         />
       ))}
     </>
