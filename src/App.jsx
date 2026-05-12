@@ -1,5 +1,6 @@
 import Card from './Card.jsx'
 import './App.css'
+import { useState } from 'react'
 
 const USERS = [
   {
@@ -30,20 +31,30 @@ const USERS = [
 
 function App() {
 
+  const [searchBar, setSearchBar] = useState("")
+
+  const USERS_LIST = USERS.filter((e)=>{
+    if(!e.nickname.includes(searchBar)){
+      return false
+    }
+    else {
+      return true
+    }
+  })
   function handleMouseOver(event, className){
-    event.target.classList.add(className)
+    event.currentTarget.classList.add(className)
   }
 
   function handleMouseLeave(event,className){
-    event.target.classList.remove(className)
+    event.currentTarget.classList.remove(className)
   }
 
   return(
     <>
       {USERS.length>0 ? <h1>Listes des utilisateurs: </h1> : <h1>Aucun utilisateur inscrit</h1>}
       {USERS.length>0 && <p>Il y'a {USERS.length} utilisateurs inscrits !</p>}
-
-      {USERS.map(user=>(
+      Chercher un utilisateur: <input type="text" onChange={(e)=>setSearchBar(e.target.value)} className='searchbar' placeholder='Michel'/>
+      {USERS_LIST.map(user=>(
         <Card
           key={user.id}
           imgSrc={user.imgSrc}

@@ -59,9 +59,9 @@ body {
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
+  align-items: center;
   flex-direction: column;
   box-sizing: border-box;
 }
@@ -117,8 +117,9 @@ code {
   height: 75vh;
   align-items: center;
   justify-content: center;
-  margin: auto;
+  margin: 1em 0;
   border: antiquewhite 1px solid;
+  border-radius: 5%;
 }
 .card h2 {
   color: red;
@@ -129,4 +130,13 @@ code {
 
 .border {
   border: 3px solid red;
+}
+
+.like {
+  background-color: gray;
+}
+
+.searchbar {
+  width: 50%;
+  margin: 1.5em;
 }
